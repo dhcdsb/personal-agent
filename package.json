@@ -1,0 +1,23 @@
+{
+  "name": "personal-agent",
+  "version": "0.2.0",
+  "description": "个人智能助理 Agent - 多 Agent 架构的个人助理系统",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "dev": "ts-node src/index.ts --interactive",
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "openai": "^4.0.0",
+    "node-schedule": "^2.1.0",
+    "node-fetch": "^2.7.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "ts-node": "^10.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

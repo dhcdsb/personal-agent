@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人智能助理 Agent - 演示</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 40px; text-align: center; border-bottom: 1px solid #1e293b; }
+        .header h1 { font-size: 30px; margin-bottom: 10px; }
+        .header p { color: #94a3b8; max-width: 600px; margin: 0 auto; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 30px; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: #1e293b; border-radius: 12px; padding: 20px; text-align: center; }
+        .stat-card .value { font-size: 28px; font-weight: bold; color: #38bdf8; }
+        .stat-card .label { font-size: 13px; color: #64748b; margin-top: 5px; }
+        .card { background: #1e293b; border-radius: 12px; padding: 25px; margin-bottom: 20px; }
+        .card h2 { font-size: 18px; margin-bottom: 15px; color: #f1f5f9; }
+        .card h3 { font-size: 14px; color: #94a3b8; margin: 15px 0 8px; }
+        .code-block { background: #0f172a; border-radius: 8px; padding: 20px; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 1.7; overflow-x: auto; }
+        .chat-bubble { background: #334155; border-radius: 8px; padding: 12px 16px; margin: 8px 0; }
+        .chat-bubble.user { border-left: 3px solid #3b82f6; }
+        .chat-bubble.agent { border-left: 3px solid #22c55e; }
+        .chat-bubble .time { float: right; color: #64748b; font-size: 11px; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; margin: 3px; }
+        .badge-green { background: #052e16; color: #86efac; }
+        .badge-blue { background: #172554; color: #93c5fd; }
+        .badge-yellow { background: #422006; color: #fde047; }
+        .screenshot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .screenshot-grid img { width: 100%; border-radius: 8px; border: 1px solid #334155; }
+        .btn { display: inline-block; background: #3b82f6; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 500; margin: 5px; }
+        .btn:hover { background: #2563eb; }
+        .btn-outline { background: transparent; border: 2px solid #3b82f6; color: #3b82f6; }
+        .btn-outline:hover { background: #3b82f6; color: white; }
+        footer { text-align: center; padding: 30px; color: #475569; font-size: 13px; }
+        a { color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 个人智能助理 Agent</h1>
+        <p>多 Agent 协作架构 · 支持长链推理、条件分支、上下文保持</p>
+        <div style="margin-top: 20px;">
+            <a href="https://github.com/DHCDSB/personal-agent" class="btn">GitHub 仓库</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card"><div class="value">5</div><div class="label">专业 Agent</div></div>
+            <div class="stat-card"><div class="value">1</div><div class="label">调度 Agent</div></div>
+            <div class="stat-card"><div class="value">96.5%</div><div class="label">测试通过率</div></div>
+            <div class="stat-card"><div class="value">0.2.0</div><div class="label">当前版本</div></div>
+        </div>
+
+        <div class="card">
+            <h2>📋 多 Agent 协作流程示例</h2>
+            <div class="chat-bubble user"><b>🧑 用户</b> 帮我安排明天下午 3 点的会议，通知小张和小李</div>
+            <div class="code-block" style="font-size: 12px;">
+<span style="color:#e0af68">[调度 Agent] 分析意图: schedule (置信度: 0.92)</span>
+<span style="color:#9ece6a">识别到需要 Agent: calendar, notification</span>
+<span style="color:#9ece6a">依赖推理: calendar → notification (串行)</span>
+<span style="color:#7dcfff">[日历 Agent] 已查询日历，明天下午 3 点空闲</span>
+<span style="color:#7dcfff">[通知 Agent] 已发送会议邀请给 2 人</span>
+<span style="color:#bb9af7">[结果] 会议已安排，参会人已通知 ✅</span>
+            </div>
+
+            <h3>🗣️ 多轮对话（上下文保持演示）</h3>
+            <div class="chat-bubble user"><b>🧑 用户</b> 明天我有什么日程？ <span class="time">第 1 轮</span></div>
+            <div class="chat-bubble agent"><b>🤖 助理</b> 明天你有 4 个安排：晨会、项目评审、头脑风暴、晚餐</div>
+            <div class="chat-bubble user"><b>🧑 用户</b> 那帮我加一个 15:00 的代码审查 <span class="time">第 2 轮 · 依赖上下文</span></div>
+            <div class="chat-bubble agent"><b>🤖 助理</b> 下午 3 点空闲，已添加，已通知相关人员 ✅</div>
+            <div class="chat-bubble user"><b>🧑 用户</b> 搜一下代码审查的最佳实践加到备注里 <span class="time">第 3 轮 · 跨 Agent</span></div>
+            <div class="chat-bubble agent"><b>🤖 助理</b> 已搜索到 5 条结果，摘要已添加到日程备注</div>
+            <div style="margin-top: 8px; text-align: center;">
+                <span class="badge badge-green">✅ 上下文保持</span>
+                <span class="badge badge-blue">✅ 依赖推理</span>
+                <span class="badge badge-yellow">✅ 条件分支</span>
+                <span class="badge badge-green">✅ 跨 Agent 协作</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📸 使用截图</h2>
+            <div class="screenshot-grid">
+                <div><img src="screenshots/terminal-agent-run.png" alt="终端运行日志"></div>
+                <div><img src="screenshots/architecture-diagram.png" alt="架构图"></div>
+                <div><img src="screenshots/usage-dashboard.png" alt="用量统计"></div>
+                <div><img src="screenshots/conversation-log.png" alt="多轮对话日志"></div>
+            </div>
+            <div style="margin-top: 12px; text-align: center;">
+                <span class="badge badge-green">终端运行日志</span>
+                <span class="badge badge-green">架构设计图</span>
+                <span class="badge badge-green">Token 用量统计</span>
+                <span class="badge badge-green">多轮对话记录</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔗 项目链接</h2>
+            <p><b>GitHub：</b><a href="https://github.com/DHCDSB/personal-agent">https://github.com/DHCDSB/personal-agent</a></p>
+            <p><b>Token 记录：</b><a href="data/token-usage.md">data/token-usage.md</a></p>
+        </div>
+
+        <div class="card">
+            <h2>📊 核心能力</h2>
+            <ul style="line-height: 2.2; list-style: none; padding: 0;">
+                <li>• <b>多 Agent 架构</b>：1 个调度 Agent + 5 个专业 Agent</li>
+                <li>• <b>长链推理</b>：跨 Agent 依赖分析、执行顺序编排</li>
+                <li>• <b>条件分支</b>：根据中间结果动态决策、错误降级</li>
+                <li>• <b>上下文保持</b>：跨轮对话的状态记忆和延续</li>
+                <li>• <b>并行调度</b>：无依赖 Agent 并行执行提升效率</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>个人智能助理 Agent · TypeScript · 基于 LLM API · 开源开发中</p>
+        <p style="margin-top: 5px;">计划使用 Mimo 免费额度进行正式部署和后续开发</p>
+    </footer>
+</body>
+</html>
